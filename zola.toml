@@ -1,13 +1,22 @@
-# The base URL of the site; the only required configuration variable.
 base_url = "https://sc420.github.io"
-
-# The site title and description; used in feeds by default.
 title = "sc420"
 description = "Curated engineering notes and cheat sheets by Shawn Chang, Software Engineer @ NVIDIA."
-
-# The site theme to use.
 theme = "wiki-like"
 
-# When set to "true", the Sass files in the `sass` directory in the site root are compiled.
-# Sass files in theme directories are always compiled.
-compile_sass = true
+# Verbatim wiki-like config: https://www.getzola.org/themes/wiki-like/
+
+compile_sass = true # should be set to true
+build_search_index = false # not used by the theme
+generate_feeds = false # not used by the theme
+minify_html = true # to ensure correct rendering due to minification of whitespace, should be set to true, unless there is a reason to override it
+
+[markdown]
+bottom_footnotes = true # should be set to true to ensure correct footnote formatting
+highlighting.light_theme = "github-light" # this changes the syntax highlighting theme in light mode
+highlighting.dark_theme = "github-dark" # this changes the syntax highlighting theme in dark mode
+smart_punctuation = true # should be set to true
+insert_anchor_links = "heading" # should be set to "heading"
+
+[extra]
+server_side_katex = false # set to true to enable server-side KaTeX rendering via scripts/katex.mjs, this will also include KaTeX CSS and fonts in the build
+server_side_mermaid = false # set to true to enable server-side Mermaid rendering via scripts/mermaid.mjs, this will include rendered assets as colocated files
