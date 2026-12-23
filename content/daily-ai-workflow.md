@@ -113,7 +113,7 @@ Using AI to write code is common sense now. The bigger win for me is handing off
 - **Make runbooks agent-ready:** I updated our release wiki to mark clear boundaries between human-only steps and safe commands, so an agent can drive the rest smoothly.
 - **Clean up dev environment:** Letting an agent simplify messy Linux startup scripts and tool configs makes them easier to maintain and saves tokens in the long run (AI agents sometimes peek at your dev env).
 
-### Designing agent workflows that don't rot
+### Designing agent workflows that last
 
 AI tooling moves fast, so overengineering gets punished quickly. Two habits I adopted over time through some lessons:
 
