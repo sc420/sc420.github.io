@@ -92,7 +92,7 @@ When that still feels a bit robotic, I just add a quick tone nudge:
 Make it slightly blunt and not lecturing.
 ```
 
-One underrated bonus of `/skim`: reusing one exact term everywhere makes a doc `Ctrl-F` friendly for humans, and it also helps the AI. Same term means the same token, which gives transformer[^transformer] attention a cleaner signal and produces better output.
+One underrated bonus of `/skim`: reusing one exact term everywhere makes a doc `Ctrl-F` friendly for humans, and it also helps the AI. Consistent naming removes ambiguity for transformer[^transformer] attention and produces cleaner output.
 
 ### 3. Know when to leave it AI-ish
 
@@ -108,16 +108,17 @@ I always ask myself who is reading next.
 
 Using AI to write code is common sense now. The bigger win for me is handing off the tedious ops work I used to do by hand:
 
-- **Pre-review merge requests:** Instead of waiting 3 minutes for an agent to inspect files when I open my laptop, I run it hourly in the background and drop the initial review into a markdown file.
-- **Auto-recover CI runners[^ci]:** We used to hesitate here out of fear of destructive commands. With tight instructions and a sandboxed permission file, a bot can safely recover downed runners even while I am on vacation.
+- **Pre-review merge requests:** Instead of waiting 3 minutes for an agent to inspect files when I open my laptop, a tiny Python loop in `tmux` wakes up a background agent hourly and drops the initial review into a markdown file.
+- **Catch systemic CI[^ci] slowdowns early:** A background bot scans across merge requests for shared failures or slowdowns and alerts me before teammates waste time debugging locally. Mechanical scripts struggle with fuzzy calls like "how slow is too slow" or whether the root cause is IT maintenance, memory pressure, or an NFS hiccup.
 - **Make runbooks agent-ready:** I updated our release wiki to mark clear boundaries between human-only steps and safe commands, so an agent can drive the rest smoothly.
-- **Clean up dev environment:** Letting an agent simplify messy Linux startup scripts and tool configs makes them easier to maintain and saves tokens in the long run (AI agents sometimes peek at your dev env).
+- **Clean up dev environment:** Letting an agent simplify messy Linux startup scripts and tool configs makes them easier to maintain, and keeps agents from tripping over weird env quirks and burning tokens debugging them.
 
 ### Designing agent workflows that last
 
-AI tooling moves fast, so overengineering gets punished quickly. Two habits I adopted over time through some lessons:
+AI tooling moves fast, so overengineering gets punished quickly. Some habits I adopted over time through some lessons:
 
-- **Simple over clever.** While we were tuning an in-house RAG[^rag] setup on the cloud, newer agents showed up that could just search the knowledge base via MCP[^mcp] and beat it. A background agent plus a plain instruction file usually wins.
+- **Simple over clever.** While we were tuning an in-house RAG[^rag] setup on the cloud, newer agents showed up that could run live search over the knowledge base via MCP[^mcp] and beat it. You do not always need a heavy cloud setup. A local background agent plus a plain instruction file is often enough.
+- **Design for easy deployment.** A clever system with a rigid server-client stack, or a repo skill hardcoded to one person's local tools, is hard for other teams to roll out. I try to design around how teammates will actually use it, so picking it up feels easy and inviting.
 - **Separate stable rules from fast-changing details.** I avoid hardcoding MCP tool names or API endpoints into my core prompt. Keeping a generic layer and a volatile layer lets me swap tools with minimal edits.
 
 For bots I share with teammates, I split this into two files:
@@ -212,7 +213,7 @@ Keeping AI output clean for the next reader, offloading boring glue work with si
 
 Good system design and user experience are still as important as before.
 
-_Note: This article was `/skim`-ed by Gemini._
+_Note: This article was refined with `/skim` and `/critic` using Gemini._
 
 [^dry]: "Don't Repeat Yourself", a software principle for avoiding duplicate work.
 
