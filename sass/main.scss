@@ -2,3 +2,13 @@
 $font-family: system-ui, sans-serif;
 
 @import "../themes/wiki-like/sass/main.scss";
+
+// Scroll long code blocks instead of wrapping
+pre {
+  overflow-x: auto;
+  white-space: pre;
+
+  code {
+    white-space: pre;
+  }
+}
