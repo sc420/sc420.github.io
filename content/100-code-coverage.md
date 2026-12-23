@@ -170,7 +170,7 @@ from models.post import Post
 
 
 def find_posts(user_id: int) -> list[Post]:
-    base_url = "[https://jsonplaceholder.typicode.com/posts](https://jsonplaceholder.typicode.com/posts)"
+    base_url = "https://jsonplaceholder.typicode.com/posts"
     params: dict[str, int] = {"userId": user_id}
 
     response = requests.get(base_url, params)
