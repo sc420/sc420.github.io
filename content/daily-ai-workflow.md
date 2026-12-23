@@ -110,6 +110,7 @@ Using AI to write code is common sense now. The bigger win for me is handing off
 
 - **Pre-review merge requests:** Instead of waiting 3 minutes for an agent to inspect files when I open my laptop, a tiny Python loop in `tmux` wakes up a background agent hourly and drops the initial review into a markdown file.
 - **Catch systemic CI[^ci] slowdowns early:** A background bot scans across merge requests for shared failures or slowdowns and alerts me before teammates waste time debugging locally. Mechanical scripts struggle with fuzzy calls like "how slow is too slow" or whether the root cause is IT maintenance, memory pressure, or an NFS hiccup.
+- **Babysit long-running pipelines:** After a coding task, a skill spins up a headless agent in `tmux` to watch the pipeline, retry intermittent failures or small config errors, and only stop when a human call is needed.
 - **Make runbooks agent-ready:** I updated our release wiki to mark clear boundaries between human-only steps and safe commands, so an agent can drive the rest smoothly.
 - **Clean up dev environment:** Letting an agent simplify messy Linux startup scripts and tool configs makes them easier to maintain, and keeps agents from tripping over weird env quirks and burning tokens debugging them.
 
