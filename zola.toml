@@ -1,16 +1,13 @@
-# The URL the site will be built for
+# The base URL of the site; the only required configuration variable.
 base_url = "https://sc420.github.io"
 
-# Whether to automatically compile all Sass files in the sass directory
+# The site title and description; used in feeds by default.
+title = "sc420"
+description = "Curated engineering notes and cheat sheets by Shawn Chang, Software Engineer @ NVIDIA."
+
+# The site theme to use.
+theme = "wiki-like"
+
+# When set to "true", the Sass files in the `sass` directory in the site root are compiled.
+# Sass files in theme directories are always compiled.
 compile_sass = true
-
-# Whether to build a search index to be used later on by a JavaScript library
-build_search_index = false
-
-[markdown]
-
-[markdown.highlighting]
-theme = "catppuccin-mocha"
-
-[extra]
-# Put all your custom variables here
