@@ -188,7 +188,7 @@ Example output:
 
 Handing a fresh chat both the spec and this coding plan produces much cleaner code than handing it the spec alone. Most of the time, the only things left to tweak are formatting and comment readability.
 
-Long chats degrade over time as they hurt the attention mechanism. Tools like Grok Build even compress earlier messages once the context gets too big. Instead of cramming everything into one thread, I split a task into focused chats, each doing one job:
+Long chats degrade over time as they hurt the attention mechanism. Tools like Grok Build even compress earlier messages once the context gets too big. Instead of cramming everything into one thread, I split bigger tasks into focused chats as needed, for example:
 
 - **Plan chat:** Turn the spec into a coding plan.
 - **Coding chat:** Write the code from the coding plan.
