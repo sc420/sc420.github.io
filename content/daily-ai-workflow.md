@@ -151,12 +151,13 @@ Add a `--blah` parameter to support fast-path simulation for `blah`.
 | CLI flag      | Parse `--blah` and pass it to the runner |
 | Output format | Write summary stats when enabled         |
 
-## When to enable
+## When to error out
 
-| Mode            | Enabled |
-| --------------- | ------- |
-| Default run     | No      |
-| `--blah` passed | Yes     |
+When `--blah` is given, the following conditions should stop the script before calling the tool:
+
+- `--another` parameter is also given.
+- Simulation file `A` doesn't exist.
+- The env var `REGRESSION_MODE` is active.
 
 ## 1. CLI flag
 
@@ -165,14 +166,14 @@ Add a `--blah` parameter to support fast-path simulation for `blah`.
 
 ## 2. Output format
 
-Write the following sections:
+Write the following sections in a new `blah.yaml` report:
 
 - **Result:** "OK" when no errors, otherwise "n errors".
 - **Error items:** List of error items.
 - **Warning items:** List of warning items.
 - **Waived rules:** List of waived rules, don't count as errors.
 
-Example yaml output:
+Example output:
 
 ```yaml
 (...)
@@ -180,7 +181,7 @@ Example yaml output:
 
 ## Open questions
 
-- **Remove legacy `foo`:** Ask the user if we can drop the old `foo` parameter since `--blah` replaces it.
+- **Remove legacy `--foo`:** Ask the user if we can drop the old `--foo` parameter since `--blah` replaces it.
 - **Threshold for `bar`:** Confirm the right threshold for `bar` before writing output.
 ````
 
