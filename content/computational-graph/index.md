@@ -4,7 +4,7 @@ date = 2024-04-07
 updated = 2026-12-23
 +++
 
-An interactive web tool where you can wire up any computational graph and watch backpropagation and the chain rule flow through it step by step.
+This is the journey of how I built an interactive web tool to wire up computational graphs and watch backpropagation and the chain rule flow through them step by step.
 
 - **Online Demo:** <https://sc420.github.io/interactive-computational-graph/>
 - **GitHub:** <https://github.com/sc420/interactive-computational-graph>
