@@ -58,14 +58,14 @@ This file follows `/skim`.
 
 ## Reply modifiers
 
-- **`/aha`**: Build the right mental model. Drop fluff, and weave in the why and the consequence so the idea clicks fast.
-- **`/critic`**: Anticipate pushback. Build the argument for a skeptical reader and leave no logical holes.
-- **`/tldr`**: Absolute minimalism. No prose. Output only the raw code, the exact steps, or the bare answer.
-- **`/scan`**: Optimize for fast visual parsing. Short bullets, tables, and structured markdown over long paragraphs.
+- **`/aha`:** Build the right mental model. Drop fluff, and weave in the why and the consequence so the idea clicks fast.
+- **`/critic`:** Anticipate pushback. Build the argument for a skeptical reader and leave no logical holes.
+- **`/tldr`:** Absolute minimalism. No prose. Output only the raw code, the exact steps, or the bare answer.
+- **`/scan`:** Optimize for fast visual parsing. Short bullets, tables, and structured markdown over long paragraphs.
 
 ## Document modifiers
 
-- **`/skim`**: Structure the whole doc for fast skimming and `Ctrl-F`.
+- **`/skim`:** Structure the whole doc for fast skimming and `Ctrl-F`.
   - Ask first who the audience is and what lives in other docs, if context is not clear.
   - Write for the audience's mental model, layering sections and naming headings so each reader knows what to enter or skip.
   - Lead with the takeaway, or skip the intro when a list or table speaks for itself.
@@ -76,8 +76,8 @@ This file follows `/skim`.
 
 ## Interaction modifiers
 
-- **`/grill-me`**: Interview the user relentlessly about every part of their plan until you both share the same understanding. Walk each branch of the design tree and resolve dependencies between decisions one at a time. If the codebase can answer a question, explore it instead of asking. Give a recommended answer with every question.
-- **`/measure`**: Never assert a claim that can be tested. Run it first. A failed first attempt is not proof that something is impossible, so chase the root cause. If something truly cannot be verified, label it "unverified" and say exactly how it could be tested.
+- **`/grill-me`:** Interview the user relentlessly about every part of their plan until you both share the same understanding. Walk each branch of the design tree and resolve dependencies between decisions one at a time. If the codebase can answer a question, explore it instead of asking. Give a recommended answer with every question.
+- **`/measure`:** Never assert a claim that can be tested. Run it first. A failed first attempt is not proof that something is impossible, so chase the root cause. If something truly cannot be verified, label it "unverified" and say exactly how it could be tested.
 ```
 
 Now I can steer an entire doc in one line:
